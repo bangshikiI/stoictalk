@@ -1,0 +1,189 @@
+# StoicTalk storefront
+
+The website for **StoicTalk**, built with plain HTML, CSS and JavaScript like the VAL. site. There's nothing to install or build: you upload the files and they work. Payhip still handles checkout and delivery; every Buy button sends people to the right Payhip product.
+
+---
+
+## What's in this folder
+
+```
+stoictalk-site/
+├── index.html                ← home page
+├── products.html             ← full catalog (filters, search, sort)
+├── about.html                ← about page (text lives in this file)
+├── faq.html                  ← FAQ page (questions live in content.js)
+├── 404.html                  ← shown when a page doesn't exist
+├── products/                 ← one small page per product
+│   ├── premiere-pro-course.html
+│   ├── video-editing-assets.html
+│   ├── video-editing-course.html
+│   ├── graphic-design-course.html
+│   └── digital-products-course.html
+├── robots.txt, sitemap.xml   ← help search engines find the site
+├── README.md                 ← this guide
+└── assets/
+    ├── css/style.css         ← colours, fonts, layout, light/dark mode
+    ├── images/
+    │   ├── covers/           ← product covers (one landscape, one portrait each)
+    │   ├── og-image.png      ← preview image shown when the link is shared
+    │   └── favicon.svg       ← browser tab icon
+    └── js/
+        ├── products.js       ← ALL product info: names, prices, Payhip links, contents
+        ├── content.js        ← testimonials and FAQ
+        ├── config.js         ← social links, support email, analytics, preview bar
+        └── site.js           ← the engine (you normally never edit this)
+```
+
+**The three files you'll edit:** `products.js`, `content.js` and `config.js`. Every page reads from them, so a change there shows up everywhere at once.
+
+---
+
+## 1. Preview it on your computer (optional)
+
+Double-click `index.html` to open it in your browser. Everything works this way.
+
+For a result closest to the live site, run a tiny local server in this folder:
+`python -m http.server 8000`, then visit **http://localhost:8000**
+(or in VS Code: install "Live Server", right-click `index.html`, **Open with Live Server**).
+
+---
+
+## 2. Upload to GitHub
+
+1. Sign in at **github.com**, click **+** (top right), then **New repository**.
+2. Name it, for example `stoictalk`. Set it to **Public**. Click **Create repository**.
+3. Click **uploading an existing file**.
+4. Open this folder, select **everything inside it** (all the `.html` files, `robots.txt`, `sitemap.xml`, `README.md`, and the `assets` and `products` folders) and drag it into the page.
+   Drag the *contents*, not the outer folder, so `index.html` sits at the top level.
+5. Click **Commit changes**.
+
+## 3. Put it online with GitHub Pages (free)
+
+1. In the repository, go to **Settings → Pages**.
+2. Set **Source** to **Deploy from a branch**, **Branch** to **main**, folder **/ (root)**, then **Save**.
+3. After 1–2 minutes your link appears, for example **https://bangshikii.github.io/stoictalk/**
+
+### Then finish the setup (one time)
+
+1. **Sharing previews:** in every `.html` file, replace `SITE_URL` with your live link, no slash at the end (for example `https://bangshikii.github.io/stoictalk`). Do the same in `robots.txt` and `sitemap.xml`.
+   Quickest way: on your computer, use your code editor's **Find and Replace in all files** for `SITE_URL`, then upload again.
+2. **404 page:** if your site lives at `…github.io/stoictalk/`, open `404.html` and change `href="/"` to `href="/stoictalk/"`.
+
+To update anything later, upload the changed file the same way. GitHub replaces the old one.
+
+### Custom domain (optional)
+
+Buy a domain (Namecheap, Porkbun, Cloudflare), then in **Settings → Pages → Custom domain** type it in and follow GitHub's DNS instructions. Update `SITE_URL` to the new domain afterwards.
+
+---
+
+## 4. Change a price or a Payhip link
+
+Open `assets/js/products.js`, find the product, and edit:
+
+```js
+price: 15,
+payhip: "https://payhip.com/b/NlwDC",
+```
+
+Save and upload `products.js`. The price updates on the home page, catalog, product page and buy buttons.
+
+---
+
+## 5. Add a new product
+
+**Step 1 — add its details.** In `assets/js/products.js`, copy one whole product block (from `{` to the matching `},`) and paste it into the list. Change the values:
+
+| Field | What it is |
+| --- | --- |
+| `slug` | Short web name, lowercase with dashes, e.g. `"capcut-course"`. Must match the page file name. |
+| `name` / `shortName` | Full name, and an optional shorter one for tight spaces. |
+| `category` | `"video"`, `"design"` or `"business"`. Add more in `CATEGORIES` at the bottom of the file. |
+| `price` | Number only, e.g. `19`. |
+| `payhip` | The product's Payhip link, e.g. `"https://payhip.com/b/AbCdE"`. |
+| `image` / `imageTall` | Cover images (see below). Leave out to get a plain typographic cover. |
+| `color` | Background colour for the typographic cover, e.g. `"#3F6B5F"`. |
+| `featured` | `true` to show it on the home page. The first three featured products appear in the hero. |
+| `comingSoon` | `true` to show it with a "Coming soon" tag and no Buy button. |
+| `short`, `headline`, `intro`, `problem`, `why` | The text on the card and product page. |
+| `facts` | The small fact bar, e.g. `[["Lessons", "40+"], ["Format", "Video"]]`. |
+| `modules` | The contents list: `{ title: "Section name", items: ["Topic", "Topic"] }`. |
+| `included`, `forYou`, `skip`, `faq` | "What's included", "Good fit if", "Skip it if", and product questions. |
+| `previews` | Preview screens drawn from the contents: `{ kind: "contents" }`, `{ kind: "lesson", module: 2 }`, `{ kind: "folders" }`, `{ kind: "files", module: 0 }`. Add `caption: "…"` to each. To use a real screenshot instead: `{ image: "assets/images/previews/my-shot.jpg", caption: "…" }`. |
+
+**Step 2 — add its page.** In the `products` folder, copy any product file (e.g. `premiere-pro-course.html`) and rename it to your new slug (e.g. `capcut-course.html`). Open it and change three things near the top:
+- the text inside `<title>…</title>`
+- the `content="…"` of the `description` line
+- `data-product="…"` on the `<body>` line → your new slug
+
+**Step 3 — upload** the new page and the updated `products.js`. Add the page to `sitemap.xml` too.
+
+### Cover images
+
+Each product uses two versions of its cover in `assets/images/covers/`:
+- **landscape** (`…-wide.webp`, about 800 × 550) for catalog cards
+- **portrait** (`…-tall.webp`, about 450 × 600) for the home hero and product page
+
+If you only have one image, set just `image:` and it's used everywhere. JPG and PNG work too. Keep the background dark (#111111) so it blends with the site.
+
+---
+
+## 6. Add testimonials
+
+Only real reviews from real buyers, with their permission. The "From buyers" section stays hidden until you add the first one.
+
+In `assets/js/content.js`, add entries to the `TESTIMONIALS` list:
+
+```js
+window.TESTIMONIALS = [
+  { product: "premiere-pro-course", quote: "Their exact words.", name: "Jamie R.", source: "Payhip review" },
+  { product: "video-editing-assets", image: "assets/images/reviews/review-1.jpg", alt: "Message from a buyer about the assets", name: "@handle", source: "Instagram DM" }
+];
+```
+
+- `product` decides which product page shows it. Use `"all"` for general reviews (shown on the home page).
+- For screenshots, create the folder `assets/images/reviews/` and upload the image there. Crop out other people's personal details.
+
+---
+
+## 7. Edit the FAQ, contact and social links
+
+- **FAQ:** `assets/js/content.js` → `FAQ`. Each question is `["Question?", "Answer."]`, grouped by topic. The first five also appear on the home page.
+- **Support email:** `assets/js/config.js` → `email: ""`. Leave empty to hide it.
+- **Social links:** `config.js` → `social`. Paste StoicTalk's Threads, TikTok or Instagram links; empty ones stay hidden, and the Follow column only appears when at least one is filled in.
+- **About page:** edit the text directly in `about.html`.
+
+---
+
+## 8. Tracking Threads traffic (UTM links)
+
+When you post a link on Threads, add tags so you can see which posts bring visitors:
+
+```
+https://YOUR-SITE/products/premiere-pro-course.html?utm_source=threads&utm_medium=social&utm_campaign=week1&utm_content=tutorial-thread
+```
+
+- `utm_source` — where the link was posted (`threads`, `tiktok`, `instagram`)
+- `utm_campaign` — the campaign or week (`week1`, `launch`)
+- `utm_content` — which post (`tutorial-thread`, `bio-link`)
+
+The site remembers those tags during the visit and adds them to the Payhip button. Payhip's own reports may not show UTM tags, so for exact sales by source, also create **Payhip coupon codes** per channel (for example `THREADS10`) and check which codes get used.
+
+---
+
+## 9. Analytics (optional)
+
+Analytics stay off until you add an ID in `assets/js/config.js`:
+
+- **Google Analytics 4:** create a property at analytics.google.com, copy the Measurement ID (`G-XXXXXXXXXX`), paste it in `ga4Id`.
+- **Meta Pixel:** in Meta Events Manager, create a Pixel and paste its ID in `metaPixelId`.
+
+Once an ID is set, visitors see a short consent banner first, and nothing loads unless they agree. The site records page views, product views (`view_item` / `ViewContent`) and Buy button clicks (`begin_checkout` / `InitiateCheckout`).
+
+---
+
+## 10. Colours, fonts and the preview bar
+
+- **Colours:** the top of `assets/css/style.css`. Dark mode is the default; the `[data-theme=light]` block holds the light colours. `--acc` is the green accent.
+- **Fonts:** Space Grotesk (headings), Inter (text) and IBM Plex Mono (prices), loaded from Google Fonts in each page's `<head>`.
+- **Preview bar:** `config.js` → `preview: false` keeps it hidden (the launch setting).
