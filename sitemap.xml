@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace SITE_URL with your live address (see README). Add a line for each new product page. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>SITE_URL/</loc></url>
+  <url><loc>SITE_URL/products.html</loc></url>
+  <url><loc>SITE_URL/about.html</loc></url>
+  <url><loc>SITE_URL/faq.html</loc></url>
+  <url><loc>SITE_URL/products/premiere-pro-course.html</loc></url>
+  <url><loc>SITE_URL/products/video-editing-assets.html</loc></url>
+  <url><loc>SITE_URL/products/video-editing-course.html</loc></url>
+  <url><loc>SITE_URL/products/graphic-design-course.html</loc></url>
+  <url><loc>SITE_URL/products/digital-products-course.html</loc></url>
+</urlset>
