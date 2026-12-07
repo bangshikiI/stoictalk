@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All products | StoicTalk</title>
+<meta name="description" content="Courses and resources for video editing, Premiere Pro, graphic design and digital products, with prices and full contents.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<!-- After going live, replace SITE_URL with your address (see README). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StoicTalk">
+<meta property="og:title" content="All products | StoicTalk">
+<meta property="og:description" content="Courses and resources for video editing, Premiere Pro, graphic design and digital products, with prices and full contents.">
+<meta property="og:image" content="SITE_URL/assets/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('stoictalk-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="products" data-root="">
+<div id="nav"></div>
+
+<main id="main">
+<section class="hero" style="padding-bottom:clamp(32px,4vw,48px)">
+  <div class="wrap">
+    <h1 style="font-size:clamp(44px,6vw,84px)">All products</h1>
+    <p class="lede" style="margin:20px 0 0">Courses and resources across video editing, design and digital business. Every one is delivered instantly through Payhip.</p>
+  </div>
+</section>
+<section class="wrap" style="padding-bottom:clamp(48px,6vw,80px)">
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="right">
+      <label class="skip" for="q">Search products</label><input id="q" type="search" placeholder="Search products">
+      <label class="skip" for="sort">Sort</label><select id="sort"><option value="featured">Featured first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+    </div>
+  </div>
+  <p class="mute" id="shown" style="font-size:14px;margin:-12px 0 20px" aria-live="polite"></p>
+  <div id="catalog"></div>
+</section>
+</main>
+<div id="foot"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
